@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   if (!await takeLock(55)) return send(res, 200, { skipped: 'another scan is running' });
   try {
     const state = await loadState();
-    const out = await scan(state, { budgetMs: 45000, maxWindows: 60 });
+    const out = await scan(state, { budgetMs: 25000, maxWindows: 60 });
     await saveState(state);
     send(res, 200, { ...out, lastBlock: state.lastBlock, head: state.head, assets: Object.keys(state.assets).length });
   } catch (e) {
