@@ -1,0 +1,5 @@
+.state/
+.env.local
+dev-server.mjs
+public/
+node_modules/
